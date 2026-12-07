@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stellar Drift — Deep Space Expedition</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <canvas id="minimap" width="180" height="180"></canvas>
+
+  <div id="hud">
+    <div class="hud-row" id="hud-title">STELLAR DRIFT <span id="hud-sub">· Deep Space Expedition</span></div>
+    <div class="hud-row bars">
+      <div class="bar"><label>FUEL</label><div class="bar-track"><div id="fuel-bar" class="bar-fill fuel"></div></div><span id="fuel-text"></span></div>
+      <div class="bar"><label>HULL</label><div class="bar-track"><div id="hull-bar" class="bar-fill hull"></div></div><span id="hull-text"></span></div>
+    </div>
+    <div class="hud-row stats">
+      <span>💎 Crystal <b id="stat-crystal">0</b></span>
+      <span>🔩 Alloy <b id="stat-alloy">0</b></span>
+      <span>⚡ Cells <b id="stat-cells">0</b></span>
+      <span>📦 Cargo <b id="stat-cargo">0/20</b></span>
+      <span><b style="color:#ffe08a">$</b> Credits <b id="stat-credits">0</b> / 500</span>
+      <span>🚀 Speed <b id="stat-speed">0</b></span>
+    </div>
+    <div class="hud-row objective" id="objective">MISSION: Earn 500 credits — sell resources at Helios Station. Dock with E when slow &amp; close.</div>
+  </div>
+
+  <div id="log-panel"><div id="log-title">📡 SHIP LOG</div><ul id="log"></ul></div>
+
+  <div id="touch-controls">
+    <button id="btn-left" title="Turn left">⟲</button>
+    <button id="btn-thrust" title="Thrust">▲ THRUST</button>
+    <button id="btn-right" title="Turn right">⟳</button>
+    <button id="btn-fire" title="Fire laser">🔥 FIRE</button>
+    <button id="btn-dock" title="Dock / interact">🛰️ DOCK [E]</button>
+  </div>
+
+  <div id="start-screen" class="overlay">
+    <div class="panel">
+      <h1>🚀 STELLAR DRIFT</h1>
+      <h2>Deep Space Expedition</h2>
+      <p>You are the pilot of the survey ship <b>SS Kestrel</b>. The colonies need resources — and
+      credits. Fly out from <b>Aurelia</b>, harvest crystals, alloy and energy cells from the
+      asteroid fields, dodge (or blast) the rocks, and sell your cargo at <b>Helios Station</b>.</p>
+      <p><b>Win:</b> earn <b>500 credits</b>. <b>Lose:</b> hull reaches 0, or you run out of fuel far from home.</p>
+      <ul class="keys">
+        <li><b>W / ↑</b> thrust &nbsp; <b>A / D or ← / →</b> steer &nbsp; <b>S / ↓</b> brake</li>
+        <li><b>Space</b> fire laser &nbsp; <b>E</b> dock / interact &nbsp; <b>P</b> pause &nbsp; <b>M</b> sound</li>
+      </ul>
+      <p class="tip">Tip: fuel is precious. Coast between burns, and watch for random events — a derelict
+      ship or a solar flare can change your run.</p>
+      <button id="btn-launch" class="big-btn">▶ LAUNCH MISSION</button>
+    </div>
+  </div>
+
+  <div id="station-screen" class="overlay hidden">
+    <div class="panel">
+      <h1>🛰️ HELIOS STATION</h1>
+      <p id="station-info">Docked. Sell cargo, refuel, repair and upgrade your ship.</p>
+      <div id="shop"></div>
+      <div class="station-actions">
+        <button id="btn-sell" class="big-btn">💰 SELL ALL CARGO</button>
+        <button id="btn-refuel" class="big-btn">⛽ REFUEL (20 cr)</button>
+        <button id="btn-repair" class="big-btn">🔧 REPAIR HULL (25 cr)</button>
+        <button id="btn-undock" class="big-btn secondary">↩ UNDOCK [E]</button>
+      </div>
+      <p id="station-msg"></p>
+    </div>
+  </div>
+
+  <div id="event-screen" class="overlay hidden">
+    <div class="panel">
+      <h1 id="event-title">⚠ EVENT</h1>
+      <p id="event-text"></p>
+      <div class="station-actions" id="event-choices"></div>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="panel">
+      <h1 id="end-title">MISSION COMPLETE</h1>
+      <p id="end-text"></p>
+      <p id="end-stats"></p>
+      <button id="btn-restart" class="big-btn">↻ FLY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
